@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Little Flower: keep little faces private</title>
+  <meta name="description" content="Little Flower covers children's faces in your photos and videos before you share them. Everything happens on your iPhone. No account, no ads, no tracking.">
+  <meta property="og:title" content="Little Flower: keep little faces private">
+  <meta property="og:description" content="Cover children's faces in photos and videos before you share. On your iPhone, no account, no tracking.">
+  <meta property="og:image" content="https://littleflower.app/assets/app-icon.png">
+  <meta property="og:url" content="https://littleflower.app/">
+  <meta name="theme-color" content="#FFF4F7" >
+  <link rel="icon" href="/assets/favicon.png?v=27">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>try{if(localStorage.getItem("lf-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <script src="/theme.js?v=30" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=30">
+  <script src="/vendor/lenis.min.js" defer></script>
+  <script src="/ui.js?v=30" defer></script>
+  <script src="/tryit.js?v=30" defer></script>
+  <script src="/home.js?v=30" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/logo.png" alt=""><span>Little Flower</span></a>
+      <nav class="nav" aria-label="Main">
+        <span class="soon">Coming soon<span class="soon-more"> to the App Store</span></span>
+        <div class="menu">
+          <button type="button" hidden aria-expanded="false" aria-controls="menu-links" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke-linecap="round"><g class="lines"><path d="M4 6.6c4-.9 8.500.4 16-.5" stroke="currentColor" stroke-width="1.8"/><path d="M4.200 12.300c5-.8 9 .5 15.600-.3" stroke="var(--marker)" stroke-width="3.6"/><path d="M4 17.800c5.500-.9 10 .3 15.800-.4" stroke="currentColor" stroke-width="1.8"/></g><g class="cross"><path d="M6 6.400c4 3.600 8 7.800 12.200 11.400" stroke="var(--marker)" stroke-width="3.600"/><path d="M17.800 6c-3.600 4-7.600 8.200-11.600 12" stroke="currentColor" stroke-width="1.800"/></g></svg></button>
+          <div class="menu-links" id="menu-links" data-lenis-prevent>
+            <a href="/blog/">Blog</a>
+            <a href="/support/">Contact</a>
+          </div>
+        </div>
+        <div class="lang">
+          <button type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Language: English"><span class="lang-icon" aria-hidden="true"></span>EN</button>
+          <ul id="lang-menu" hidden>
+            <li aria-current="true">English <span aria-hidden="true">✓</span></li>
+            <li class="later">More languages coming soon</li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Shared drawings: the flower cover and the Buddies (design/buddies). -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="flower" viewBox="0 0 100 100">
+          <g fill="#fff">
+            <ellipse cx="50" cy="22" rx="16" ry="22"/><ellipse cx="50" cy="78" rx="16" ry="22"/>
+            <ellipse cx="22" cy="50" rx="22" ry="16"/><ellipse cx="78" cy="50" rx="22" ry="16"/>
+            <ellipse cx="30" cy="30" rx="16" ry="21" transform="rotate(-45 30 30)"/><ellipse cx="70" cy="70" rx="16" ry="21" transform="rotate(-45 70 70)"/>
+            <ellipse cx="70" cy="30" rx="16" ry="21" transform="rotate(45 70 30)"/><ellipse cx="30" cy="70" rx="16" ry="21" transform="rotate(45 30 70)"/>
+          </g>
+          <circle cx="50" cy="50" r="17" fill="#F2B53A"/>
+        </symbol>
+        <symbol id="puff" viewBox="0 0 100 100">
+          <g fill="#86C2F7"><circle cx="54" cy="32" r="21"/><circle cx="31" cy="46" r="18"/><circle cx="76" cy="47" r="15"/><rect x="12" y="38" width="76" height="50" rx="22"/></g>
+          <g fill="none" stroke="#1E1B1C" stroke-width="3.6" stroke-linecap="round"><path d="M31 60q5 5 10 0M59 60q5 5 10 0M44 70q6 6 12 0"/></g>
+          <g fill="#F4A6C8" opacity=".8"><ellipse cx="27" cy="68" rx="5" ry="3"/><ellipse cx="73" cy="68" rx="5" ry="3"/></g>
+        </symbol>
+        <symbol id="bean" viewBox="0 0 100 100">
+          <rect x="24" y="8" width="52" height="84" rx="26" fill="#7DD8AE"/>
+          <g fill="#1E1B1C"><circle cx="40" cy="46" r="4.6"/><circle cx="60" cy="46" r="4.6"/><path d="M41 57h18q-9 12-18 0z"/></g>
+          <ellipse cx="50" cy="61.5" rx="4" ry="2.4" fill="#F27A93"/>
+        </symbol>
+        <symbol id="pip" viewBox="0 0 100 100">
+          <g fill="#F7C443"><circle cx="50" cy="20" r="15"/><circle cx="71" cy="29" r="15"/><circle cx="80" cy="50" r="15"/><circle cx="71" cy="71" r="15"/><circle cx="50" cy="80" r="15"/><circle cx="29" cy="71" r="15"/><circle cx="20" cy="50" r="15"/><circle cx="29" cy="29" r="15"/><circle cx="50" cy="50" r="30"/></g>
+          <g fill="#1E1B1C"><circle cx="41" cy="45" r="3.8"/><circle cx="59" cy="45" r="3.8"/></g>
+          <path d="M38 55q12 13 24 0" fill="none" stroke="#1E1B1C" stroke-width="3.8" stroke-linecap="round"/>
+          <g fill="#F49A7A" opacity=".8"><ellipse cx="31" cy="55" rx="5" ry="3"/><ellipse cx="69" cy="55" rx="5" ry="3"/></g>
+        </symbol>
+        <symbol id="mochi" viewBox="0 0 100 100">
+          <g fill="#FF8A73"><circle cx="25" cy="22" r="12"/><circle cx="75" cy="22" r="12"/><rect x="13" y="20" width="74" height="70" rx="22"/></g>
+          <circle cx="40" cy="52" r="4.6" fill="#1E1B1C"/>
+          <g fill="none" stroke="#1E1B1C" stroke-width="3.6" stroke-linecap="round"><path d="M55 54q5-7 10 0M43 64q7 6 14 0"/></g>
+          <g fill="#F4A6C8" opacity=".85"><ellipse cx="30" cy="62" rx="5" ry="3"/><ellipse cx="70" cy="62" rx="5" ry="3"/></g>
+        </symbol>
+        <symbol id="twinkle" viewBox="0 0 100 100">
+          <polygon points="50,12 62.9,36.2 89.9,41 70.9,60.8 74.7,88 50,76 25.3,88 29.1,60.8 10.1,41 37.1,36.2" fill="#FF92C6" stroke="#FF92C6" stroke-width="9" stroke-linejoin="round"/>
+          <g fill="#1E1B1C"><circle cx="43" cy="52" r="3.8"/><circle cx="57" cy="52" r="3.8"/></g>
+          <path d="M44 61q3 4 6 0q3 4 6 0" fill="none" stroke="#1E1B1C" stroke-width="3.2" stroke-linecap="round"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- 1. Hero: pinned for three screens. The pill shrinks to a circle, then the line slides left and fills with ink. -->
+    <section class="hero-scroll" id="top">
+      <div class="hero-pin">
+        <h1 class="sr-only">Keep little faces private.</h1>
+        <div class="hero-track" aria-hidden="true">
+          <div class="hero-row base">
+            <span class="hw"><span>Keep</span></span>
+            <span class="hpill"><span class="hpill-shape"><svg class="hflower"><use href="#flower"/></svg></span></span>
+            <span class="hw grey"><span>little</span></span>
+            <span class="hw grey"><span>faces</span></span>
+            <span class="hw grey"><span>private.</span></span>
+          </div>
+          <div class="hero-row overlay">
+            <span class="hw"><span>Keep</span></span>
+            <span class="hpill ghost"><span class="hpill-shape"></span></span>
+            <span class="hw"><span>little</span></span>
+            <span class="hw"><span>faces</span></span>
+            <span class="hw"><span>private.</span></span>
+          </div>
+        </div>
+        <p class="hero-desc">Cover every child's face in your photos and videos, right on your iPhone.</p>
+      </div>
+    </section>
+
+    <!-- 2. Story: tiles fly into the sentence, a pink panel rises, the gaps close, then the steps shuffle by. -->
+    <section class="story" id="how" aria-label="How it works">
+      <div class="story-pin">
+        <div class="story-panel" aria-hidden="true"></div>
+
+        <p class="sr-only">We cover every little face before you share.</p>
+        <div class="statement ink" aria-hidden="true">
+          <div class="s-line"><span class="bw"><span>We cover</span></span><span class="slot slot-tiles"><span class="tiles">
+            <span class="tile" style="--sx:-30vw;--sy:-70vh;--r:-14deg;background:#DCEBFB"><svg><use href="#puff"/></svg></span>
+            <span class="tile" style="--sx:4vw;--sy:-85vh;--r:10deg;background:#FFE1D9"><svg><use href="#mochi"/></svg></span>
+            <span class="tile" style="--sx:30vw;--sy:-62vh;--r:-8deg;background:#FFF1C9"><svg><use href="#pip"/></svg></span>
+          </span></span><span class="bw"><span>every</span></span></div>
+          <div class="s-line"><span class="bw"><span>little face</span></span><span class="slot slot-arrow"><svg viewBox="0 0 120 60" class="arrow">
+            <path class="felt" d="M10 34C38 24 70 42 104 30M86 14L106 30L88 46"/><path class="ink-line" d="M12 33C40 25 70 41 103 31M88 16L105 30L90 44"/>
+          </svg></span><span class="bw"><span>before</span></span></div>
+          <div class="s-line"><span class="bw"><span>you</span></span><span class="slot slot-button"><a class="pill-button" href="#steps" tabindex="-1">See how</a></span><span class="bw"><span>share.</span></span></div>
+        </div>
+
+        <div class="steps" id="steps">
+          <p class="steps-big">Little Flower finds the faces for you and covers them all first. You choose who to show.</p>
+          <p class="steps-small">Everything happens on your iPhone.<br>Nothing is uploaded, ever.</p>
+          <div class="stack-wrap">
+            <ol class="stack">
+              <li class="s-card">
+                <div class="s-card-head"><span>01.</span><b>Choose</b></div>
+                <svg viewBox="0 0 240 150" class="s-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="240" height="150" fill="#FDE3EF"/><circle cx="178" cy="44" r="18" fill="#F7C443"/>
+                  <path d="M0 118Q60 70 120 104T240 92V150H0Z" fill="#BFE7C9"/><path d="M0 132Q90 100 170 126T240 124V150H0Z" fill="#9AD7AE"/>
+                  <circle cx="212" cy="122" r="15" fill="#111"/><path d="M205 122l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </li>
+              <li class="s-card">
+                <div class="s-card-head"><span>02.</span><b>Check</b></div>
+                <svg viewBox="0 0 240 150" class="s-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="240" height="150" fill="#E8F1FD"/>
+                  <rect x="30" y="92" width="50" height="70" rx="22" fill="#F4A6C8"/><rect x="96" y="84" width="50" height="80" rx="22" fill="#F7C443"/><rect x="162" y="96" width="50" height="70" rx="22" fill="#9AD7AE"/>
+                  <use href="#puff" x="25" y="38" width="60" height="60"/><use href="#bean" x="91" y="28" width="60" height="60"/><use href="#pip" x="157" y="42" width="60" height="60"/>
+                  <g fill="#111"><circle cx="80" cy="44" r="9"/><circle cx="146" cy="34" r="9"/><circle cx="212" cy="48" r="9"/></g>
+                  <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M76 44l3 3 5-6M142 34l3 3 5-6M208 48l3 3 5-6"/></g>
+                </svg>
+              </li>
+              <li class="s-card">
+                <div class="s-card-head"><span>03.</span><b>Cover</b></div>
+                <svg viewBox="0 0 240 150" class="s-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter></defs>
+                  <rect width="240" height="150" fill="#FFF0E2"/>
+                  <rect x="14" y="40" width="48" height="48" rx="14" fill="#F47BE0"/><use href="#flower" x="18" y="44" width="40" height="40"/>
+                  <rect x="70" y="40" width="48" height="48" rx="14" fill="#fff"/><use href="#mochi" x="74" y="44" width="40" height="40"/>
+                  <rect x="126" y="40" width="48" height="48" rx="14" fill="#fff"/><circle cx="150" cy="64" r="15" fill="#D9A6C2" filter="url(#soft)"/>
+                  <rect x="182" y="40" width="48" height="48" rx="14" fill="#fff"/>
+                  <g><rect x="192" y="50" width="10" height="10" fill="#E9B8CF"/><rect x="202" y="50" width="10" height="10" fill="#D497B4"/><rect x="212" y="50" width="8" height="10" fill="#E9B8CF"/><rect x="192" y="60" width="10" height="10" fill="#D497B4"/><rect x="202" y="60" width="10" height="10" fill="#C2849F"/><rect x="212" y="60" width="8" height="10" fill="#D497B4"/><rect x="192" y="70" width="10" height="8" fill="#E9B8CF"/><rect x="202" y="70" width="10" height="8" fill="#D497B4"/><rect x="212" y="70" width="8" height="8" fill="#E9B8CF"/></g>
+                  <g font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#6F6669" text-anchor="middle"><text x="38" y="108">Flower</text><text x="94" y="108">Buddy</text><text x="150" y="108">Blur</text><text x="206" y="108">Pixel</text></g>
+                </svg>
+              </li>
+              <li class="s-card">
+                <div class="s-card-head"><span>04.</span><b>Share</b></div>
+                <svg viewBox="0 0 240 150" class="s-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="240" height="150" fill="#EFE8FD"/>
+                  <rect x="24" y="22" width="92" height="106" rx="16" fill="#fff"/><rect x="32" y="30" width="76" height="62" rx="10" fill="#FDE3EF"/>
+                  <use href="#twinkle" x="46" y="34" width="48" height="48"/>
+                  <rect x="32" y="100" width="50" height="8" rx="4" fill="#E3DCE0"/><rect x="32" y="112" width="34" height="8" rx="4" fill="#E3DCE0"/>
+                  <g font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#1E1B1C">
+                    <rect x="126" y="36" width="104" height="28" rx="14" fill="#fff"/><text x="178" y="54" text-anchor="middle">✓ No location</text>
+                    <rect x="126" y="72" width="104" height="28" rx="14" fill="#fff"/><text x="178" y="90" text-anchor="middle">✓ Original kept</text>
+                  </g>
+                </svg>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="try" class="wrap">
+      <p class="eyebrow">Try it</p>
+      <h2>Tap a face. <span class="wave">Pick a look.</span></h2>
+      <p class="intro">Here is the birthday sample from the app. Tap a face to show it or cover it, then change how it looks.</p>
+      <div class="tryit">
+        <div class="try-stage">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <canvas role="img" aria-label="Birthday party sample video with faces covered"></canvas>
+          <div class="try-faces"></div>
+          <button class="try-play" type="button" aria-label="Pause the sample"></button>
+          <p class="try-error" hidden>The sample could not load.</p>
+        </div>
+        <div class="try-controls">
+          <div class="try-looks" role="group" aria-label="Looks">
+            <button type="button" data-look="flower" aria-pressed="true"><span class="tile-art"><img src="/assets/covers/look-flower.png" alt=""></span>Flower</button>
+            <button type="button" data-look="pixel" aria-pressed="false"><span class="tile-art"><img src="/assets/covers/look-pixel.png" alt=""></span>Pixel</button>
+            <button type="button" data-look="solid" aria-pressed="false"><span class="tile-art"><img src="/assets/covers/look-solid.png" alt=""></span>Solid</button>
+            <button type="button" data-look="blur" aria-pressed="false"><span class="tile-art"><img src="/assets/covers/look-blur.png" alt=""></span>Blur</button>
+            <button type="button" data-look="buddies" aria-pressed="false"><span class="tile-art"><img src="/assets/covers/look-buddies.png" alt=""></span>Buddies</button>
+            <button type="button" data-look="doodles" aria-pressed="false"><span class="tile-art"><img src="/assets/covers/look-doodles.png" alt=""></span>Doodles</button>
+            <button type="button" data-look="emoji" aria-pressed="false"><span class="tile-art look-emoji"><img src="/assets/covers/look-scene.png" alt=""></span>Emoji</button>
+          </div>
+          <div class="try-variants" role="group" aria-label="Colours and characters"></div>
+          <label class="try-size">Size <input type="range" min="60" max="135" value="100"></label>
+          <p class="try-note">The people in this sample are AI-generated, not a real family. Nothing here is saved or sent anywhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="wrap">
+      <p class="eyebrow">Privacy</p>
+      <h2>Your photos <span class="wave">never leave</span> your phone.</h2>
+      <p class="intro">Little Flower was made for parents who want to share without giving too much away.</p>
+      <ul class="promise">
+        <li><span class="tick" aria-hidden="true">✓</span><div><b>Everything happens on your iPhone</b><span>Finding faces, covering them and making the copy. Nothing is uploaded.</span></div></li>
+        <li><span class="tick" aria-hidden="true">✓</span><div><b>No account, no ads, no tracking</b><span>There is nothing to sign up for, and we collect no data about you or your children.</span></div></li>
+        <li><span class="tick" aria-hidden="true">✓</span><div><b>No face recognition</b><span>The app finds where faces are, never who they are.</span></div></li>
+        <li><span class="tick" aria-hidden="true">✓</span><div><b>Location removed</b><span>GPS and other hidden photo details are stripped from every copy.</span></div></li>
+      </ul>
+      <p class="intro" style="margin-top:22px;font-size:16px">Covers are made automatically and can miss a face, especially a small or far-away one. Always look at the copy before you share it.</p>
+      <p class="policy-links"><a class="wave" href="/privacy/">Privacy Policy</a><a class="wave" href="/terms/">Terms of Use</a></p>
+    </section>
+
+    <section id="pricing" class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Start free. <span class="wave">Go Pro</span> any time.</h2>
+      <p class="intro">Free every month. Pro when you share more.</p>
+      <div class="plans">
+        <div class="card plan">
+          <h3>Free</h3>
+          <p class="price"><b>$0</b></p>
+          <ul>
+            <li>10 photos a month</li>
+            <li>5 videos a month, up to 1 minute each</li>
+            <li>Flower, Solid, Blur and a few emoji</li>
+            <li>No watermark</li>
+          </ul>
+        </div>
+        <div class="card plan pro">
+          <h3>Pro</h3>
+          <div class="period" role="group" aria-label="Billing period" hidden>
+            <button type="button" aria-pressed="false" data-price="$7.99" data-per="a month">Monthly</button>
+            <button type="button" aria-pressed="true" data-price="$35.99" data-per="a year">Yearly <span>save 62%</span></button>
+          </div>
+          <p class="price" aria-live="polite"><b>$35.99</b> <span>a year</span></p>
+          <ul>
+            <li>Unlimited photos and videos</li>
+            <li>Videos longer than 1 minute</li>
+            <li>All looks, colours and emoji</li>
+            <li>No watermark</li>
+          </ul>
+          <div class="lifetime">
+            <p><strong>Lifetime</strong>Pay once, keep Pro</p>
+            <b>$70</b>
+          </div>
+          <noscript><p class="plan-other">Or $7.99 a month.</p></noscript>
+        </div>
+      </div>
+      <p class="plan-note">Free limits reset at the start of each month.</p>
+    </section>
+
+    <section id="faq" class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>Good to know.</h2>
+      <details><summary>Is it free?</summary><p>Yes. Every month you can make 10 photos and 5 videos (up to 1 minute each) for free, with no watermark. Pro removes the limits and adds every look: monthly, yearly or a one-time lifetime purchase.</p></details>
+      <details><summary>Does it work with videos?</summary><p>Yes. Faces are followed through the whole video, and moments where a face was hard to follow are marked on the timeline so you can check them.</p></details>
+      <details><summary>Is my original photo changed?</summary><p>No. Little Flower always makes a separate copy. The photo or video in your library stays exactly as it was.</p></details>
+      <details><summary>Which iPhones does it work on?</summary><p>Any iPhone that runs iOS 18 or later.</p></details>
+    </section>
+
+    <div class="wrap">
+      <div class="cta">
+        <h2>Share the moment. <span class="wave">Keep the face.</span></h2>
+        <p>Little Flower is coming soon to the App Store for iPhone.</p>
+        <a class="button" href="/support/">Questions? Get in touch</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Little Flower</span>
+      <nav aria-label="Footer">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+        <a href="/blog/">Blog</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@littleflower.app">support@littleflower.app</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">Dark mode</span></button>
+    </div>
+  </footer>
+</body>
+</html>
